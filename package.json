@@ -1,0 +1,8 @@
+{
+  "name": "leathered-store",
+  "version": "1.0.0",
+  "description": "Leathered - Luxury Leather Wallets Store",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
