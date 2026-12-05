@@ -11,7 +11,7 @@ const products = [
     slots: "8 Card Slots, 2 Cash Compartments",
     dimensions: "11.2 × 9.0 cm",
     description: "Hand-stitched with waxed linen thread, developing a rich personal patina over years of daily carry.",
-    image: "https://images.unsplash.com/photo-1620109176813-e91290f6c795?auto=format&fit=crop&w=900&q=80",
+    image: "https://sleekey.co/cdn/shop/files/21.png?v=1752680937&width=713",
     badge: "Bestseller"
   },
   {
@@ -25,7 +25,7 @@ const products = [
     slots: "6 Card Slots, Hidden Receipt Pocket",
     dimensions: "11.5 × 9.2 cm",
     description: "Cut from thick saddle-grade hides and hand-burnished along every edge for a glassy finish.",
-    image: "https://images.unsplash.com/photo-1531190260877-c8d11eb5afaf?auto=format&fit=crop&w=900&q=80",
+    image: "https://charlieinternationalexports.com/p/mw14-1.webp",
     badge: "Handcrafted"
   },
   {
@@ -39,7 +39,7 @@ const products = [
     slots: "8 Card Slots, Full-Length Billfold",
     dimensions: "11.0 × 8.8 cm",
     description: "Deep roasted espresso tones with subtle contrast stitching and reinforced spine.",
-    image: "https://images.unsplash.com/photo-1599066852653-42826a50b163?auto=format&fit=crop&w=900&q=80",
+    image: "https://www.lthrpk.com/cdn/shop/files/4_0b43f46d-33f6-4d83-9de5-d47026d7ef5e.jpg?v=1785005998&width=1000",
     badge: "Trending"
   },
   {
@@ -53,7 +53,7 @@ const products = [
     slots: "6 RFID-Shielded Slots, Dual Note Pocket",
     dimensions: "10.8 × 8.5 cm",
     description: "Stealthy matte black leather paired with built-in RFID shielding for modern security.",
-    image: "https://images.unsplash.com/photo-1629958513881-a086d21383cd?auto=format&fit=crop&w=900&q=80",
+    image: "https://herdon.pk/cdn/shop/files/IMG_3330.webp?v=1790110206&width=416",
     badge: "RFID Safe"
   },
   {
@@ -67,7 +67,7 @@ const products = [
     slots: "10 Card Slots, ID Window",
     dimensions: "11.6 × 9.4 cm",
     description: "Heavyweight bridle leather infused with natural tallow and beeswax for weather resistance.",
-    image: "https://images.unsplash.com/photo-1674758580432-be15b6399875?auto=format&fit=crop&w=900&q=80",
+    image: "https://sagebrown.co.uk/cdn/shop/files/sagebrown-brown-men-s-classic-bridle-leather-billfold-wallet-brown-33203806863533.jpg?v=1717491239",
     badge: "Luxury"
   },
   {
@@ -81,7 +81,7 @@ const products = [
     slots: "8 Card Slots, Twin Cash Dividers",
     dimensions: "11.2 × 9.0 cm",
     description: "A striking two-tone interior contrasts warm tan hide against deep walnut pockets.",
-    image: "https://images.unsplash.com/photo-1560183978-7b9d5d56382b?auto=format&fit=crop&w=900&q=80",
+    image: "https://kingsroyalarmy.com/wp-content/uploads/2026/06/IMG_2162-1-scaled.webp",
     badge: "New"
   },
 
@@ -97,7 +97,7 @@ const products = [
     slots: "5 Quick-Access Slots, Center Note Sleeve",
     dimensions: "10.2 × 7.6 cm",
     description: "Engineered to disappear in a tailored trouser or suit pocket without bulk.",
-    image: "https://images.unsplash.com/photo-1614267119077-51bdcbf9f77a?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfUXj_ts4FTR7DNeLUEVCGEska-rF4TPtajwVfQdEkp5Yx1rw_RPpU9NgW&s=10",
     badge: "Slim Fit"
   },
   {
@@ -111,7 +111,7 @@ const products = [
     slots: "4 Card Slots, Folded Cash Pocket",
     dimensions: "9.8 × 7.4 cm",
     description: "Ultra-thin silhouette crafted from scratch-resistant pebbled grain leather.",
-    image: "https://images.unsplash.com/photo-1596253399632-0bc9d778db0b?auto=format&fit=crop&w=900&q=80",
+    image: "https://nineleather.co/cdn/shop/files/brown-full-grain-compact-card-wallet.jpg?v=1762910452&width=1946",
     badge: "Minimal"
   },
   {
@@ -125,7 +125,7 @@ const products = [
     slots: "6 Cards + Quick-Pull Ribbon",
     dimensions: "10.0 × 7.5 cm",
     description: "Features a woven satin pull-tab that ejects your most-used cards in one smooth motion.",
-    image: "https://images.unsplash.com/photo-1512415047789-055da07059ee?auto=format&fit=crop&w=900&q=80",
+    image: "https://www.bosca.com/cdn/shop/files/63-58_hash_escaped_5.jpg?v=1737673808",
     badge: "Trending"
   },
   {
@@ -139,7 +139,7 @@ const products = [
     slots: "6 Card Slots, Brushed Brass Clip",
     dimensions: "10.5 × 7.8 cm",
     description: "Combines a sleek leather exterior with an integrated brushed-brass spring money clip.",
-    image: "https://images.unsplash.com/photo-1620109176813-e91290f6c795?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI1jAcZ_gFUXfEQFM2drIQDhIIPU1GLciKVRQPI8NrTo6TBY11_4f67yQ&s=10",
     badge: "Bestseller"
   },
   {
@@ -153,7 +153,7 @@ const products = [
     slots: "5 Card Slots, Magnetic Closure",
     dimensions: "10.1 × 7.5 cm",
     description: "Concealed micro-magnets snap the wallet shut cleanly while keeping your profile razor-thin.",
-    image: "https://images.unsplash.com/photo-1531190260877-c8d11eb5afaf?auto=format&fit=crop&w=900&q=80",
+    image: "https://myroik.com/cdn/shop/files/ROIK_XL_grey_01.webp?v=1699878442",
     badge: "New"
   },
   {
@@ -167,7 +167,7 @@ const products = [
     slots: "4 Card Slots, Center Cash Fold",
     dimensions: "9.5 × 7.0 cm",
     description: "Origami-inspired single-piece leather fold with minimal stitching for maximum durability.",
-    image: "https://images.unsplash.com/photo-1639256853919-950a673b1fbc?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOW58SKN1bD9IvxF6RJM33jpYfEaxw4-L0reWNuYa7hol4j2203EA12bJN&s=10",
     badge: "Value"
   },
 
@@ -183,7 +183,7 @@ const products = [
     slots: "4 Cards + Thumb-Push Window",
     dimensions: "9.8 × 6.8 cm",
     description: "Precision-cut thumb notch lets you slide out your primary card effortlessly.",
-    image: "https://images.unsplash.com/photo-1512415047789-055da07059ee?auto=format&fit=crop&w=900&q=80",
+    image: "https://aodour.pk/cdn/shop/files/O1CN012tVzsb2GvK95EncRy__2217172469077-0-cib.jpg?v=1786083571&width=975",
     badge: "Bestseller"
   },
   {
@@ -197,7 +197,7 @@ const products = [
     slots: "3 Cards, Magnetic Phone Snap",
     dimensions: "9.5 × 6.4 cm",
     description: "Snaps securely onto MagSafe-compatible phones or carries solo in your pocket.",
-    image: "https://images.unsplash.com/photo-1629958513881-a086d21383cd?auto=format&fit=crop&w=900&q=80",
+    image: "https://static.royce.us/uploads/2025/10/RoyceR511_BLK_5_3805wcf-750x750.jpg",
     badge: "Tech"
   },
   {
@@ -211,7 +211,7 @@ const products = [
     slots: "5 Individual Card Slots",
     dimensions: "10.0 × 7.2 cm",
     description: "Two slots on each side plus a lined center pocket for folded banknotes.",
-    image: "https://images.unsplash.com/photo-1599066852653-42826a50b163?auto=format&fit=crop&w=900&q=80",
+    image: "https://www.popovleather.com/cdn/shop/files/leather-5-card-wallet-popov-leather-1174379443.jpg?v=1750466630&width=1600",
     badge: "Classic"
   },
   {
@@ -225,7 +225,7 @@ const products = [
     slots: "4 Exterior Slots + YKK Brass Zip",
     dimensions: "11.0 × 8.0 cm",
     description: "Compact zippered coin and card pouch finished with solid antique brass hardware.",
-    image: "https://images.unsplash.com/photo-1778854290486-5f6d3231aaf2?auto=format&fit=crop&w=900&q=80",
+    image: "https://static-01.daraz.pk/p/e37ff726ab45c3ca11f33d7386ac21d4.jpg",
     badge: "Trending"
   },
   {
@@ -239,7 +239,7 @@ const products = [
     slots: "8 Accordion-Style Slots",
     dimensions: "10.5 × 7.5 cm",
     description: "Fans out cleanly with a snap-button strap—ideal for business cards and daily cards.",
-    image: "https://images.unsplash.com/photo-1775379557015-938546264440?auto=format&fit=crop&w=900&q=80",
+    image: "https://m.media-amazon.com/images/I/716Ch3tXHaL._AC_UY1000_.jpg",
     badge: "Executive"
   },
   {
@@ -253,7 +253,7 @@ const products = [
     slots: "3 Quick Slots + Center Sleeve",
     dimensions: "9.6 × 6.8 cm",
     description: "Clean architectural lines with heavy cream saddle-stitching for a bold contrast.",
-    image: "https://images.unsplash.com/photo-1682342232979-90ece06a0945?auto=format&fit=crop&w=900&q=80",
+    image: "https://baffa.pk/wp-content/uploads/2024/04/cardholdersmart.jpg",
     badge: "Starter"
   },
 
@@ -269,7 +269,7 @@ const products = [
     slots: "10 Card Slots, Passport & Boarding Pass Sleeve",
     dimensions: "14.0 × 10.2 cm",
     description: "Built for long-haul journeys—keeps your passport, currency notes, and cards organized in one folio.",
-    image: "https://images.unsplash.com/photo-1757074757417-277a22105bc0?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBDU6AvOsAblJH305yWVfYqLQph9ejnRcuy77AHWIcGg&s=10",
     badge: "Limited"
   },
   {
@@ -283,7 +283,7 @@ const products = [
     slots: "2 Passport Sleeves, 6 Cards, SIM Pin Slot",
     dimensions: "14.5 × 10.6 cm",
     description: "Designed for frequent flyers—includes dedicated SIM card and ejector pin pockets.",
-    image: "https://images.unsplash.com/photo-1674758580432-be15b6399875?auto=format&fit=crop&w=900&q=80",
+    image: "https://static-01.daraz.pk/p/b24bac7c3eb6b9af17f3d0f2c1d05dce.jpg",
     badge: "Pro Travel"
   },
   {
@@ -297,7 +297,7 @@ const products = [
     slots: "12 Card Slots, Zippered Coin Divider",
     dimensions: "19.0 × 9.8 cm",
     description: "Full-length coat wallet that keeps crisp banknotes flat without folding.",
-    image: "https://images.unsplash.com/photo-1560183978-7b9d5d56382b?auto=format&fit=crop&w=900&q=80",
+    image: "https://trader.com.pk/wp-content/uploads/2026/07/1990-147-748998-product-1.webp",
     badge: "Luxury"
   },
   {
@@ -311,7 +311,7 @@ const products = [
     slots: "Passport, Pen Loop, 8 Cards, Boarding Pass",
     dimensions: "15.2 × 11.0 cm",
     description: "All-around brass zipper secures your travel documents, pen, and foreign currency.",
-    image: "https://images.unsplash.com/photo-1639256853919-950a673b1fbc?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbpjLNiYWGI8d7PYvzmXIKycNwZVUeE95VCeL0pvIOwg&s",
     badge: "Zip Secure"
   },
   {
@@ -325,7 +325,7 @@ const products = [
     slots: "Checkbook Sleeve, 6 Cards, Pen Holder",
     dimensions: "17.5 × 9.2 cm",
     description: "Executive checkbook and document wallet tailored for business meetings and travel.",
-    image: "https://images.unsplash.com/photo-1614267119077-51bdcbf9f77a?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSthGNQxV26cE6yHKFkAB_4v0lwHzGdRJXqL6f3ykA3tx9DIsXmQXb3skC0&s=10",
     badge: "Executive"
   },
   {
@@ -339,7 +339,7 @@ const products = [
     slots: "1 Passport, 4 Cards, Ticket Slot",
     dimensions: "13.8 × 9.8 cm",
     description: "Slim RFID-blocking passport cover that slips easily into a jacket breast pocket.",
-    image: "https://images.unsplash.com/photo-1596253399632-0bc9d778db0b?auto=format&fit=crop&w=900&q=80",
+    image: "https://slnt.com/cdn/shop/files/Black-Passport-RFID-blocking-Wallet_1200x.png?v=1766091936",
     badge: "RFID Safe"
   },
 
@@ -355,7 +355,7 @@ const products = [
     slots: "Fits Apple AirTag + Brass Snap",
     dimensions: "8.5 × 4.2 cm",
     description: "Protect your AirTag in hand-stitched cognac leather with a solid brass key ring.",
-    image: "https://images.unsplash.com/photo-1645163315215-5a0e6725161e?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4QYL9fK-63xL-KlpojJhnBJefn2bwKsPRvVkwrWHvD0lKKygGEEAYpUw&s=10",
     badge: "Bestseller"
   },
   {
@@ -369,7 +369,7 @@ const products = [
     slots: "Holds 2–7 Silent Keys",
     dimensions: "8.8 × 2.4 cm",
     description: "Stops noisy key jingle and pocket scratches by wrapping your keys in a sleek leather spine.",
-    image: "https://images.unsplash.com/photo-1676276549694-a2e34840037a?auto=format&fit=crop&w=900&q=80",
+    image: "https://mcachicagostore.org/cdn/shop/files/OrbitkeyKeyOrganiser-MatteLeather-Forest-1.webp?v=1777489864&width=1024",
     badge: "Trending"
   },
   {
@@ -383,7 +383,7 @@ const products = [
     slots: "Quick-Release Brass Carabiner",
     dimensions: "11.0 × 2.5 cm",
     description: "Clips effortlessly to belt loops or bags with a heavy-duty cast brass snap hook.",
-    image: "https://images.unsplash.com/photo-1748183883678-54b5beabce4c?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-3rXMvRadAOu1m726vmunvO6aYJVmMr4Wsl9HndmeVG0TBEMVow7G4DwO&s=10",
     badge: "Handcrafted"
   },
   {
@@ -397,7 +397,7 @@ const products = [
     slots: "Wrist Loop + Split Ring",
     dimensions: "16.0 × 2.0 cm",
     description: "Hand-plaited leather wristlet so you can carry car and house keys hands-free.",
-    image: "https://images.unsplash.com/photo-1699297842445-22bcbf7e27cb?auto=format&fit=crop&w=900&q=80",
+    image: "https://m.media-amazon.com/images/I/71XThCHnFRL.jpg",
     badge: "Artisan"
   },
   {
@@ -411,7 +411,7 @@ const products = [
     slots: "Universal Car Key Fob + D-Ring",
     dimensions: "9.0 × 5.0 cm",
     description: "Molded leather pouch with antique brass D-ring that shields your car smart key.",
-    image: "https://images.unsplash.com/photo-1676276549694-a2e34840037a?auto=format&fit=crop&w=900&q=80",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScQBne9HSY0Pq2SnpXRNGGXtD3NVsLs_pYQW4nHAVvxWJsx8tj-k3uet0&s=10",
     badge: "New"
   },
   {
@@ -425,7 +425,7 @@ const products = [
     slots: "Twin Brass Split Rings",
     dimensions: "9.5 × 3.0 cm",
     description: "Minimalist luggage-tag style keychain that ages into a warm honey patina.",
-    image: "https://images.unsplash.com/photo-1645163315215-5a0e6725161e?auto=format&fit=crop&w=900&q=80",
+    image: "https://claytonandcrume.com/cdn/shop/files/DublinNameplateKeyFob_hero_E1.jpg?v=1699632765&width=1400",
     badge: "Gift Pick"
   }
 ];
