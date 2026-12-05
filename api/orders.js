@@ -28,6 +28,14 @@ module.exports = (req, res) => {
   const total = subtotal + shipping;
   const orderId = "LTR-" + Math.floor(100000 + Math.random() * 900000);
 
+  // Logs the full order to your Vercel Dashboard -> Logs tab
+  console.log("NEW ORDER RECEIVED:", JSON.stringify({
+    orderId,
+    customer,
+    items,
+    total
+  }));
+
   res.statusCode = 201;
   res.end(
     JSON.stringify({
