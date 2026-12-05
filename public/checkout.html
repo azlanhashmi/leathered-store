@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — LEATHERED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">LEATHERED</a>
+      <nav class="nav-links">
+        <a href="collection.html?cat=All">&larr; Back to Shop</a>
+      </nav>
+      <button id="open-cart-btn" class="cart-btn">Bag (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div id="checkout-main" class="checkout-grid">
+        <div class="panel-card">
+          <span class="eyebrow">Shipping Details</span>
+          <h1 style="font-size:2.2rem;">Complete Your Order</h1>
+          <form id="checkout-page-form" class="checkout-form">
+            <input type="text" id="cust-name" placeholder="Full Name" required />
+            <input type="email" id="cust-email" placeholder="Email Address" required />
+            <input type="tel" id="cust-phone" placeholder="Phone (e.g. 0300-1234567)" required />
+            <input type="text" id="cust-address" placeholder="Street Address" required />
+            <input type="text" id="cust-city" placeholder="City (e.g. Abbottabad, Lahore)" required />
+            <select id="cust-payment">
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+            <p id="checkout-error" class="error-text"></p>
+            <button type="submit" class="btn btn-primary full-width">Place Order</button>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <span class="eyebrow">Order Summary</span>
+          <h2 style="margin-bottom:1rem;">Your Bag</h2>
+          <div id="checkout-summary-items"></div>
+          <ul class="spec-list">
+            <li><span>Subtotal</span><strong id="checkout-subtotal">PKR 0</strong></li>
+            <li><span>Shipping</span><strong id="checkout-shipping">PKR 0</strong></li>
+            <li><span>Total</span><strong id="checkout-total" style="color:var(--gold);">PKR 0</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="order-success-box" class="panel-card hidden" style="max-width:600px;margin:0 auto;"></div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden">Added to bag</div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection — LEATHERED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-bar">Complimentary Nationwide Delivery Over PKR 10,000</div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">LEATHERED</a>
+      <nav class="nav-links">
+        <a href="collection.html?cat=All">Collection</a>
+        <a href="collection.html?cat=Bifold">Bifold</a>
+        <a href="collection.html?cat=Slim">Slim</a>
+        <a href="collection.html?cat=Cardholders">Cardholders</a>
+        <a href="collection.html?cat=Travel">Travel</a>
+        <a href="collection.html?cat=Keychains">Keychains</a>
+      </nav>
+      <button id="open-cart-btn" class="cart-btn">Bag (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div>
+          <span class="eyebrow">Signature Catalog</span>
+          <h1 id="collection-title" style="font-size:2.8rem;">The Collection</h1>
+          <p id="collection-count" style="color:var(--muted);"></p>
+        </div>
+      </div>
+
+      <div class="shop-toolbar">
+        <div class="filters">
+          <button class="filter-btn" data-category="All">All</button>
+          <button class="filter-btn" data-category="Bifold">Bifold</button>
+          <button class="filter-btn" data-category="Slim">Slim</button>
+          <button class="filter-btn" data-category="Cardholders">Cardholders</button>
+          <button class="filter-btn" data-category="Travel">Travel</button>
+          <button class="filter-btn" data-category="Keychains">Keychains</button>
+        </div>
+        <div class="toolbar-right">
+          <input type="search" id="search-input" class="input-dark" placeholder="Search wallets or keychains..." />
+          <select id="sort-select" class="input-dark">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="collection-grid" class="product-grid">
+        <p style="color:var(--muted);">Loading products...</p>
+      </div>
+    </div>
+  </section>
+
+  <aside id="cart-drawer" class="cart-drawer hidden">
+    <div class="cart-overlay" id="close-cart-overlay"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3>Your Bag</h3>
+        <button class="close-btn" id="close-cart-btn">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row"><span>Subtotal</span><strong id="cart-subtotal">PKR 0</strong></div>
+        <p class="shipping-note">Free shipping on orders over PKR 10,000</p>
+        <a href="checkout.html" class="btn btn-primary full-width">Proceed to Checkout</a>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden">Added to bag</div>
+  <script src="app.js"></script>
+</body>
+</html>
