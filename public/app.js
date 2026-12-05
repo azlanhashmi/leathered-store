@@ -1,113 +1,81 @@
 const WEB3FORMS_KEY = "7e74d282-7d55-406a-b584-8de6fae6e7e7";
 
 let allProducts = [];
-let cart = [];
-
-const productGrid = document.getElementById("product-grid");
-const cartCountEl = document.getElementById("cart-count");
-const cartItemsEl = document.getElementById("cart-items");
-const cartSubtotalEl = document.getElementById("cart-subtotal");
-const cartDrawer = document.getElementById("cart-drawer");
-const productModal = document.getElementById("product-modal");
-const checkoutModal = document.getElementById("checkout-modal");
-const toastEl = document.getElementById("toast");
+let cart = JSON.parse(localStorage.getItem("leathered_cart") || "[]");
 
 const formatPKR = (num) => `PKR ${num.toLocaleString("en-PK")}`;
 
+function renderStars(rating) {
+  const full = Math.round(rating);
+  return "★".repeat(full) + "☆".repeat(5 - full);
+}
+
+function saveCart() {
+  localStorage.setItem("leathered_cart", JSON.stringify(cart));
+  updateCartUI();
+}
+
 function showToast(message) {
+  const toastEl = document.getElementById("toast");
+  if (!toastEl) return;
   toastEl.textContent = message;
   toastEl.classList.remove("hidden");
   setTimeout(() => toastEl.classList.add("hidden"), 2200);
 }
 
-async function loadProducts() {
-  try {
-    const res = await fetch("/api/products");
-    const data = await res.json();
-    allProducts = data.products;
-    renderProducts(allProducts);
-  } catch (err) {
-    productGrid.innerHTML = "<p>Could not load products. Please refresh.</p>";
-  }
+function initScrollReveal() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
 }
 
-function renderProducts(list) {
-  productGrid.innerHTML = list
-    .map(
-      (p) => `
-      <article class="product-card">
-        <div class="product-img-wrap" onclick="openQuickView(${p.id})">
-          <img src="${p.image}" alt="${p.name}" />
-          <span class="badge">${p.badge}</span>
-        </div>
-        <div class="product-info">
+function productCardHTML(p) {
+  return `
+    <article class="product-card" data-reveal>
+      <a href="product.html?id=${p.id}" class="product-img-wrap">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        <span class="badge">${p.badge}</span>
+      </a>
+      <div class="product-info">
+        <div class="product-meta-top">
           <span class="product-cat">${p.category}</span>
-          <h3 onclick="openQuickView(${p.id})">${p.name}</h3>
-          <p class="product-desc">${p.description}</p>
-          <div class="product-bottom">
-            <span class="price">${formatPKR(p.price)}</span>
-            <div class="card-actions">
-              <button class="btn btn-outline btn-sm" onclick="openQuickView(${p.id})">Details</button>
-              <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">Add</button>
-            </div>
+          <span class="stars" title="${p.rating} out of 5">${renderStars(p.rating)} (${p.reviewsCount})</span>
+        </div>
+        <a href="product.html?id=${p.id}" class="product-title-link">
+          <h3>${p.name}</h3>
+        </a>
+        <p class="product-desc">${p.description}</p>
+        <div class="product-bottom">
+          <span class="price">${formatPKR(p.price)}</span>
+          <div class="card-actions">
+            <a href="product.html?id=${p.id}" class="btn btn-outline btn-sm">View</a>
+            <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">Add</button>
           </div>
         </div>
-      </article>
-    `
-    )
-    .join("");
-}
-
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelector(".filter-btn.active").classList.remove("active");
-    btn.classList.add("active");
-    const cat = btn.dataset.category;
-    const filtered = cat === "All" ? allProducts : allProducts.filter((p) => p.category === cat);
-    renderProducts(filtered);
-  });
-});
-
-window.openQuickView = function (id) {
-  const p = allProducts.find((item) => item.id === id);
-  if (!p) return;
-  document.getElementById("modal-body").innerHTML = `
-    <div class="modal-grid">
-      <img src="${p.image}" alt="${p.name}" />
-      <div>
-        <span class="eyebrow">${p.category}</span>
-        <h2 style="margin-bottom:0.4rem;">${p.name}</h2>
-        <p class="price" style="font-size:1.25rem;margin-bottom:0.8rem;">${formatPKR(p.price)}</p>
-        <p style="color:var(--muted);font-size:0.92rem;">${p.description}</p>
-        <ul class="spec-list">
-          <li><strong>Leather:</strong> ${p.leather}</li>
-          <li><strong>Capacity:</strong> ${p.slots}</li>
-          <li><strong>Dimensions:</strong> ${p.dimensions}</li>
-        </ul>
-        <button class="btn btn-primary full-width" onclick="addToCart(${p.id}); closeModal();">Add to Bag</button>
       </div>
-    </div>
+    </article>
   `;
-  productModal.classList.remove("hidden");
-};
-
-function closeModal() {
-  productModal.classList.add("hidden");
 }
 
-document.getElementById("close-modal-btn").addEventListener("click", closeModal);
-document.getElementById("close-modal-backdrop").addEventListener("click", closeModal);
-
-window.addToCart = function (id) {
+window.addToCart = function (id, qty = 1) {
   const product = allProducts.find((p) => p.id === id);
   if (!product) return;
   const existing = cart.find((item) => item.id === id);
   if (existing) {
-    existing.qty += 1;
+    existing.qty += qty;
   } else {
-    cart.push({ ...product, qty: 1 });
+    cart.push({ ...product, qty });
   }
-  updateCartUI();
+  saveCart();
   showToast(`${product.name} added to bag`);
 };
 
@@ -118,22 +86,27 @@ window.changeQty = function (id, delta) {
   if (item.qty <= 0) {
     cart = cart.filter((c) => c.id !== id);
   }
-  updateCartUI();
+  saveCart();
 };
 
 function updateCartUI() {
+  const countEl = document.getElementById("cart-count");
+  const itemsEl = document.getElementById("cart-items");
+  const subtotalEl = document.getElementById("cart-subtotal");
+
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  cartCountEl.textContent = totalCount;
-  cartSubtotalEl.textContent = formatPKR(subtotal);
+  if (countEl) countEl.textContent = totalCount;
+  if (subtotalEl) subtotalEl.textContent = formatPKR(subtotal);
 
+  if (!itemsEl) return;
   if (cart.length === 0) {
-    cartItemsEl.innerHTML = `<p style="color:var(--muted);padding:1rem 0;">Your bag is currently empty.</p>`;
+    itemsEl.innerHTML = `<p style="color:var(--muted);padding:1rem 0;">Your bag is currently empty.</p>`;
     return;
   }
 
-  cartItemsEl.innerHTML = cart
+  itemsEl.innerHTML = cart
     .map(
       (item) => `
       <div class="cart-item">
@@ -153,124 +126,289 @@ function updateCartUI() {
     .join("");
 }
 
-document.getElementById("open-cart-btn").addEventListener("click", () => {
-  updateCartUI();
-  cartDrawer.classList.remove("hidden");
-});
-document.getElementById("close-cart-btn").addEventListener("click", () => cartDrawer.classList.add("hidden"));
-document.getElementById("close-cart-overlay").addEventListener("click", () => cartDrawer.classList.add("hidden"));
+function setupCartDrawer() {
+  const openBtn = document.getElementById("open-cart-btn");
+  const closeBtn = document.getElementById("close-cart-btn");
+  const overlay = document.getElementById("close-cart-overlay");
+  const drawer = document.getElementById("cart-drawer");
 
-document.getElementById("checkout-btn").addEventListener("click", () => {
-  if (cart.length === 0) {
-    showToast("Add a wallet to your bag first");
-    return;
-  }
-  cartDrawer.classList.add("hidden");
-  document.getElementById("checkout-form-wrap").classList.remove("hidden");
-  document.getElementById("order-success").classList.add("hidden");
-  checkoutModal.classList.remove("hidden");
-});
-
-function closeCheckout() {
-  checkoutModal.classList.add("hidden");
-}
-document.getElementById("close-checkout-btn").addEventListener("click", closeCheckout);
-document.getElementById("close-checkout-backdrop").addEventListener("click", closeCheckout);
-
-document.getElementById("checkout-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const errorEl = document.getElementById("checkout-error");
-  errorEl.textContent = "";
-
-  const customer = {
-    name: document.getElementById("cust-name").value.trim(),
-    phone: document.getElementById("cust-phone").value.trim(),
-    address: document.getElementById("cust-address").value.trim(),
-    city: document.getElementById("cust-city").value.trim(),
-    paymentMethod: document.getElementById("cust-payment").value
-  };
-
-  const items = cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty }));
-
-  try {
-    const res = await fetch("/api/orders", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ customer, items })
+  if (openBtn && drawer) {
+    openBtn.addEventListener("click", () => {
+      updateCartUI();
+      drawer.classList.remove("hidden");
     });
-    const data = await res.json();
-    if (!res.ok) {
-      errorEl.textContent = data.error || "Order failed.";
-      return;
-    }
+  }
+  if (closeBtn && drawer) closeBtn.addEventListener("click", () => drawer.classList.add("hidden"));
+  if (overlay && drawer) overlay.addEventListener("click", () => drawer.classList.add("hidden"));
+}
 
-    if (WEB3FORMS_KEY && WEB3FORMS_KEY !== "PASTE_YOUR_ACCESS_KEY_HERE") {
-      const itemsSummary = items
-        .map((i) => `${i.name} x${i.qty} (${formatPKR(i.price * i.qty)})`)
-        .join("\n");
+function setupNewsletter() {
+  const form = document.getElementById("newsletter-form");
+  if (!form) return;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const emailInput = document.getElementById("newsletter-email");
+    const msgEl = document.getElementById("newsletter-msg");
+    const subscriberEmail = emailInput.value.trim();
 
+    if (WEB3FORMS_KEY) {
       await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New Leathered Order: ${data.orderId}`,
+          subject: "New Leathered Private List Subscriber",
           from_name: "Leathered Store",
-          Order_ID: data.orderId,
-          Customer_Name: customer.name,
-          Phone: customer.phone,
-          Address: `${customer.address}, ${customer.city}`,
-          Payment_Method: data.paymentMethod,
-          Items: itemsSummary,
-          Total: formatPKR(data.total)
+          Subscriber_Email: subscriberEmail
         })
       });
     }
+    msgEl.textContent = "Welcome to the Leathered private list.";
+    emailInput.value = "";
+  });
+}
 
-    cart = [];
-    updateCartUI();
-    document.getElementById("checkout-form-wrap").classList.add("hidden");
-    const successEl = document.getElementById("order-success");
-    successEl.classList.remove("hidden");
-    successEl.innerHTML = `
-      <span class="eyebrow">Order Confirmed</span>
-      <h2 style="margin-bottom:0.6rem;">Thank you, ${data.customerName}!</h2>
-      <p style="color:var(--muted);margin-bottom:1rem;">Your Leathered order has been received by our backend server.</p>
-      <ul class="spec-list">
-        <li><strong>Order ID:</strong> ${data.orderId}</li>
-        <li><strong>City:</strong> ${data.city}</li>
-        <li><strong>Payment:</strong> ${data.paymentMethod}</li>
-        <li><strong>Shipping:</strong> ${data.shipping === 0 ? "Free" : formatPKR(data.shipping)}</li>
-        <li><strong>Total:</strong> ${formatPKR(data.total)}</li>
-      </ul>
-      <button class="btn btn-primary full-width" onclick="document.getElementById('checkout-modal').classList.add('hidden')">Continue Shopping</button>
-    `;
+async function initPage() {
+  updateCartUI();
+  setupCartDrawer();
+  setupNewsletter();
+
+  try {
+    const res = await fetch("/api/products");
+    const data = await res.json();
+    allProducts = data.products;
   } catch {
-    errorEl.textContent = "Network error. Please try again.";
+    allProducts = [];
   }
-});
 
-document.getElementById("newsletter-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const emailInput = document.getElementById("newsletter-email");
-  const msgEl = document.getElementById("newsletter-msg");
-  const subscriberEmail = emailInput.value.trim();
+  const params = new URLSearchParams(window.location.search);
 
-  if (WEB3FORMS_KEY && WEB3FORMS_KEY !== "PASTE_YOUR_ACCESS_KEY_HERE") {
-    await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: "New Leathered Private List Subscriber",
-        from_name: "Leathered Store",
-        Subscriber_Email: subscriberEmail
-      })
+  // 1. Homepage Featured Grid
+  const featuredGrid = document.getElementById("featured-grid");
+  if (featuredGrid) {
+    const picks = allProducts.filter((p) => [1, 7, 13, 19, 25, 26].includes(p.id));
+    featuredGrid.innerHTML = picks.map(productCardHTML).join("");
+  }
+
+  // 2. Collection / Category Page
+  const collectionGrid = document.getElementById("collection-grid");
+  if (collectionGrid) {
+    let activeCat = params.get("cat") || "All";
+    const titleEl = document.getElementById("collection-title");
+    const countEl = document.getElementById("collection-count");
+    const searchInput = document.getElementById("search-input");
+    const sortSelect = document.getElementById("sort-select");
+
+    const renderCollection = () => {
+      const q = (searchInput?.value || "").toLowerCase();
+      let list =
+        activeCat === "All"
+          ? [...allProducts]
+          : allProducts.filter((p) => p.category.toLowerCase() === activeCat.toLowerCase());
+
+      if (q) {
+        list = list.filter(
+          (p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
+        );
+      }
+
+      const sortVal = sortSelect?.value || "featured";
+      if (sortVal === "low") list.sort((a, b) => a.price - b.price);
+      if (sortVal === "high") list.sort((a, b) => b.price - a.price);
+      if (sortVal === "rating") list.sort((a, b) => b.rating - a.rating);
+
+      if (titleEl) {
+        titleEl.textContent = activeCat === "All" ? "All Wallets & Keychains" : `${activeCat} Collection`;
+      }
+      if (countEl) countEl.textContent = `${list.length} handcrafted pieces`;
+
+      collectionGrid.innerHTML =
+        list.length > 0
+          ? list.map(productCardHTML).join("")
+          : `<p style="color:var(--muted);">No items matched your search.</p>`;
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category.toLowerCase() === activeCat.toLowerCase());
+      });
+
+      initScrollReveal();
+    };
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.category;
+        window.history.replaceState({}, "", `collection.html?cat=${encodeURIComponent(activeCat)}`);
+        renderCollection();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener("input", renderCollection);
+    if (sortSelect) sortSelect.addEventListener("change", renderCollection);
+    renderCollection();
+  }
+
+  // 3. Single Product Detail Page
+  const detailContainer = document.getElementById("product-detail-container");
+  if (detailContainer) {
+    const id = parseInt(params.get("id") || "1", 10);
+    const p = allProducts.find((item) => item.id === id) || allProducts[0];
+    if (p) {
+      document.title = `${p.name} — LEATHERED`;
+      detailContainer.innerHTML = `
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> /
+          <a href="collection.html?cat=${encodeURIComponent(p.category)}">${p.category}</a> /
+          <span>${p.name}</span>
+        </div>
+        <div class="product-detail-grid" data-reveal>
+          <div class="detail-img-box">
+            <img src="${p.image}" alt="${p.name}" />
+          </div>
+          <div>
+            <span class="eyebrow">${p.category} &bull; ${p.badge}</span>
+            <h1 style="font-size:2.6rem;line-height:1.1;margin-bottom:0.6rem;">${p.name}</h1>
+            <div class="stars" style="margin-bottom:0.8rem;">${renderStars(p.rating)} &nbsp; ${p.rating} (${p.reviewsCount} verified reviews)</div>
+            <p class="price" style="font-size:1.5rem;margin-bottom:1rem;">${formatPKR(p.price)}</p>
+            <p style="color:var(--muted);">${p.description}</p>
+            <ul class="spec-list">
+              <li><span>Leather</span><strong>${p.leather}</strong></li>
+              <li><span>Capacity</span><strong>${p.slots}</strong></li>
+              <li><span>Dimensions</span><strong>${p.dimensions}</strong></li>
+              <li><span>Shipping</span><strong>Free over PKR 10,000</strong></li>
+            </ul>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Bag</button>
+              <a href="checkout.html" class="btn btn-outline">Go to Checkout</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const relatedGrid = document.getElementById("related-grid");
+      if (relatedGrid) {
+        const related = allProducts.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 3);
+        relatedGrid.innerHTML = related.map(productCardHTML).join("");
+      }
+    }
+  }
+
+  // 4. Separate Checkout Page
+  const checkoutPageForm = document.getElementById("checkout-page-form");
+  if (checkoutPageForm) {
+    const summaryEl = document.getElementById("checkout-summary-items");
+    const subtotalEl = document.getElementById("checkout-subtotal");
+    const shippingEl = document.getElementById("checkout-shipping");
+    const totalEl = document.getElementById("checkout-total");
+
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const shipping = subtotal === 0 ? 0 : subtotal >= 10000 ? 0 : 250;
+    const total = subtotal + shipping;
+
+    if (summaryEl) {
+      summaryEl.innerHTML =
+        cart.length === 0
+          ? `<p style="color:var(--muted);">Your bag is empty. <a href="collection.html" style="color:var(--gold);">Browse collection</a></p>`
+          : cart
+              .map(
+                (i) => `
+              <div class="cart-item">
+                <img src="${i.image}" alt="${i.name}" />
+                <div class="cart-item-info">
+                  <strong>${i.name}</strong>
+                  <div style="color:var(--muted);font-size:0.84rem;">Qty: ${i.qty} &times; ${formatPKR(i.price)}</div>
+                </div>
+                <strong style="color:var(--gold);">${formatPKR(i.price * i.qty)}</strong>
+              </div>
+            `
+              )
+              .join("");
+    }
+    if (subtotalEl) subtotalEl.textContent = formatPKR(subtotal);
+    if (shippingEl) shippingEl.textContent = shipping === 0 && subtotal > 0 ? "Free" : formatPKR(shipping);
+    if (totalEl) totalEl.textContent = formatPKR(total);
+
+    checkoutPageForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errorEl = document.getElementById("checkout-error");
+      errorEl.textContent = "";
+
+      if (cart.length === 0) {
+        errorEl.textContent = "Your bag is empty. Please add a product first.";
+        return;
+      }
+
+      const customer = {
+        name: document.getElementById("cust-name").value.trim(),
+        email: document.getElementById("cust-email").value.trim(),
+        phone: document.getElementById("cust-phone").value.trim(),
+        address: document.getElementById("cust-address").value.trim(),
+        city: document.getElementById("cust-city").value.trim(),
+        paymentMethod: document.getElementById("cust-payment").value
+      };
+
+      const items = cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty }));
+
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ customer, items })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errorEl.textContent = data.error || "Order failed.";
+          return;
+        }
+
+        if (WEB3FORMS_KEY) {
+          const itemsSummary = items
+            .map((i) => `${i.name} x${i.qty} (${formatPKR(i.price * i.qty)})`)
+            .join("\n");
+
+          await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: `New Leathered Order: ${data.orderId}`,
+              from_name: "Leathered Store",
+              Order_ID: data.orderId,
+              Customer_Name: customer.name,
+              Customer_Email: customer.email,
+              Phone: customer.phone,
+              Address: `${customer.address}, ${customer.city}`,
+              Payment_Method: data.paymentMethod,
+              Items: itemsSummary,
+              Total: formatPKR(data.total)
+            })
+          });
+        }
+
+        cart = [];
+        saveCart();
+        document.getElementById("checkout-main").classList.add("hidden");
+        const successEl = document.getElementById("order-success-box");
+        successEl.classList.remove("hidden");
+        successEl.innerHTML = `
+          <span class="eyebrow">Order Confirmed</span>
+          <h1 style="font-size:2.4rem;margin-bottom:0.6rem;">Thank you, ${data.customerName}!</h1>
+          <p style="color:var(--muted);margin-bottom:1.5rem;">Your Leathered order has been placed and logged by our backend.</p>
+          <ul class="spec-list">
+            <li><span>Order ID</span><strong>${data.orderId}</strong></li>
+            <li><span>Email</span><strong>${customer.email}</strong></li>
+            <li><span>City</span><strong>${data.city}</strong></li>
+            <li><span>Payment</span><strong>${data.paymentMethod}</strong></li>
+            <li><span>Total</span><strong>${formatPKR(data.total)}</strong></li>
+          </ul>
+          <a href="collection.html" class="btn btn-primary">Continue Shopping</a>
+        `;
+      } catch {
+        errorEl.textContent = "Network error. Please try again.";
+      }
     });
   }
 
-  msgEl.textContent = "Welcome to the Leathered private list.";
-  emailInput.value = "";
-});
+  initScrollReveal();
+}
 
-loadProducts();
+initPage();
