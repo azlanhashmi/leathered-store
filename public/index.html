@@ -3,129 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEATHERED — Handcrafted Luxury Leather Wallets</title>
+  <title>LEATHERED — Luxury Leather Wallets & Keychains</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Navigation -->
+  <div class="top-bar">Complimentary Nationwide Delivery Over PKR 10,000 &bull; Handcrafted Full-Grain Leather</div>
+
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#" class="brand">LEATHERED</a>
+      <a href="index.html" class="brand">LEATHERED</a>
       <nav class="nav-links">
-        <a href="#collection">Collection</a>
-        <a href="#craft">Craftsmanship</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#contact">Contact</a>
+        <a href="collection.html?cat=All">Collection</a>
+        <a href="collection.html?cat=Bifold">Bifold</a>
+        <a href="collection.html?cat=Slim">Slim</a>
+        <a href="collection.html?cat=Cardholders">Cardholders</a>
+        <a href="collection.html?cat=Travel">Travel</a>
+        <a href="collection.html?cat=Keychains">Keychains</a>
       </nav>
-      <button id="open-cart-btn" class="cart-btn" aria-label="Open Shopping Cart">
-        Bag (<span id="cart-count">0</span>)
-      </button>
+      <button id="open-cart-btn" class="cart-btn">Bag (<span id="cart-count">0</span>)</button>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div class="container hero-grid">
-      <div class="hero-text">
+      <div class="hero-text" data-reveal>
         <span class="eyebrow">Full-Grain Artisan Goods</span>
         <h1>Crafted to Age With Character.</h1>
         <p>
-          Discover hand-stitched, vegetable-tanned leather wallets designed in small batches for enduring everyday luxury.
+          Explore small-batch leather wallets, cardholders, travel folios, and solid-brass keychains built for enduring everyday luxury.
         </p>
         <div class="hero-actions">
-          <a href="#collection" class="btn btn-primary">Explore Collection</a>
-          <a href="#craft" class="btn btn-outline">Our Craft</a>
+          <a href="collection.html?cat=All" class="btn btn-primary">Explore Collection</a>
+          <a href="collection.html?cat=Keychains" class="btn btn-outline">Explore Keychains</a>
         </div>
       </div>
       <div class="hero-image-wrap">
-        <img
-          src="https://images.unsplash.com/photo-1560183978-7b9d5d56382b?auto=format&fit=crop&w=1200&q=80"
-          alt="Handcrafted brown leather wallet"
-          class="hero-img"
-        />
+        <img src="https://images.unsplash.com/photo-1560183978-7b9d5d56382b?auto=format&fit=crop&w=1200&q=80" alt="Handcrafted brown leather wallet" class="hero-img" />
       </div>
     </div>
   </section>
 
-  <!-- Collection Section -->
-  <section id="collection" class="section">
+  <!-- Category Pages Showcase -->
+  <section class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" data-reveal>
         <div>
-          <span class="eyebrow">The Signature Line</span>
-          <h2>Curated Leather Wallets</h2>
+          <span class="eyebrow">Browse by Category</span>
+          <h2>Five Signature Collections</h2>
         </div>
-        <div class="filters" id="category-filters">
-          <button class="filter-btn active" data-category="All">All</button>
-          <button class="filter-btn" data-category="Bifold">Bifold</button>
-          <button class="filter-btn" data-category="Slim">Slim</button>
-          <button class="filter-btn" data-category="Travel">Travel</button>
-        </div>
+        <a href="collection.html?cat=All" class="btn btn-outline">View Collection</a>
       </div>
 
-      <div id="product-grid" class="product-grid">
-        <p class="loading-text">Loading collection...</p>
+      <div class="cat-grid">
+        <a href="collection.html?cat=Bifold" class="cat-card" data-reveal>
+          <img src="https://images.unsplash.com/photo-1620109176813-e91290f6c795?auto=format&fit=crop&w=700&q=80" alt="Bifold Wallets" />
+          <div class="cat-card-content"><h3>Bifold Wallets</h3><span>Explore &rarr;</span></div>
+        </a>
+        <a href="collection.html?cat=Slim" class="cat-card" data-reveal>
+          <img src="https://images.unsplash.com/photo-1614267119077-51bdcbf9f77a?auto=format&fit=crop&w=700&q=80" alt="Slim Wallets" />
+          <div class="cat-card-content"><h3>Slim Carry</h3><span>Explore &rarr;</span></div>
+        </a>
+        <a href="collection.html?cat=Cardholders" class="cat-card" data-reveal>
+          <img src="https://images.unsplash.com/photo-1512415047789-055da07059ee?auto=format&fit=crop&w=700&q=80" alt="Cardholders" />
+          <div class="cat-card-content"><h3>Cardholders</h3><span>Explore &rarr;</span></div>
+        </a>
+        <a href="collection.html?cat=Travel" class="cat-card" data-reveal>
+          <img src="https://images.unsplash.com/photo-1757074757417-277a22105bc0?auto=format&fit=crop&w=700&q=80" alt="Travel Folios" />
+          <div class="cat-card-content"><h3>Travel Folios</h3><span>Explore &rarr;</span></div>
+        </a>
+        <a href="collection.html?cat=Keychains" class="cat-card" data-reveal>
+          <img src="https://images.unsplash.com/photo-1645163315215-5a0e6725161e?auto=format&fit=crop&w=700&q=80" alt="Leather Keychains" />
+          <div class="cat-card-content"><h3>Keychains</h3><span>Explore &rarr;</span></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Craftsmanship Section -->
-  <section id="craft" class="section craft-section">
+  <!-- Featured Bestsellers -->
+  <section class="section craft-section">
     <div class="container">
-      <div class="section-header center">
-        <span class="eyebrow">Why Leathered</span>
-        <h2>Built for Decades, Not Seasons</h2>
+      <div class="section-header" data-reveal>
+        <div>
+          <span class="eyebrow">Curated Highlights</span>
+          <h2>Most-Wanted Pieces</h2>
+        </div>
+        <a href="collection.html?cat=All" class="btn btn-primary">Shop Collection</a>
       </div>
-      <div class="craft-grid">
-        <div class="craft-card">
-          <h3>Full-Grain Hides</h3>
-          <p>We use only the top layer of the hide, preserving natural grain strength and developing a deep patina over time.</p>
-        </div>
-        <div class="craft-card">
-          <h3>Waxed Saddle Stitch</h3>
-          <p>Every seam is reinforced with heavy waxed thread so a single snag never unravels your wallet.</p>
-        </div>
-        <div class="craft-card">
-          <h3>Free Nationwide Shipping</h3>
-          <p>Complimentary insured delivery across Pakistan on orders above PKR 10,000, with Cash on Delivery available.</p>
-        </div>
-      </div>
+      <div id="featured-grid" class="product-grid"></div>
     </div>
   </section>
 
-  <!-- Reviews Section -->
+  <!-- 6 Star-Rated Reviews -->
   <section id="reviews" class="section">
     <div class="container">
-      <div class="section-header center">
-        <span class="eyebrow">Clientele</span>
+      <div class="section-header center" data-reveal>
+        <span class="eyebrow">4.9 / 5.0 Average Rating</span>
         <h2>Carried Across Pakistan</h2>
       </div>
       <div class="reviews-grid">
-        <blockquote class="review-card">
-          <p>"The chestnut leather smells incredible right out of the box. Easily the finest wallet I've owned."</p>
+        <blockquote class="review-card" data-reveal>
+          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
+          <p>"The Heritage Chestnut Bifold smells incredible right out of the box. Easily the finest wallet I've owned."</p>
           <footer>— Hamza R., Islamabad</footer>
         </blockquote>
-        <blockquote class="review-card">
-          <p>"Slim enough for my front pocket yet holds 6 cards and cash effortlessly. Worth every rupee."</p>
+        <blockquote class="review-card" data-reveal>
+          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
+          <p>"Executive Slim Carry disappears in my front pocket yet holds 5 cards and cash effortlessly. Worth every rupee."</p>
           <footer>— Zainab K., Lahore</footer>
         </blockquote>
-        <blockquote class="review-card">
-          <p>"Ordered the Nomad Organizer for a trip—arrived in 2 days in gorgeous packaging."</p>
+        <blockquote class="review-card" data-reveal>
+          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
+          <p>"Ordered the Nomad Passport Organizer for a trip—arrived in 2 days in gorgeous luxury packaging."</p>
           <footer>— Bilal M., Karachi</footer>
+        </blockquote>
+        <blockquote class="review-card" data-reveal>
+          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
+          <p>"The AirTag Saddle Keychain and brass hardware feel super heavy-duty. Already bought a second one as a gift."</p>
+          <footer>— Usman T., Peshawar</footer>
+        </blockquote>
+        <blockquote class="review-card" data-reveal>
+          <div class="review-top"><span class="stars">★★★★☆</span><span class="verified-tag">Verified Buyer</span></div>
+          <p>"Ocult Matte Key Organizer completely stopped my keys from scratching my phone. Super sleek design."</p>
+          <footer>— Ayesha S., Rawalpindi</footer>
+        </blockquote>
+        <blockquote class="review-card" data-reveal>
+          <div class="review-top"><span class="stars">★★★★★</span><span class="verified-tag">Verified Buyer</span></div>
+          <p>"Apex Thumb-Slide Cardholder has developed a gorgeous caramel patina after just 3 weeks of daily carry."</p>
+          <footer>— Saad A., Multan</footer>
         </blockquote>
       </div>
     </div>
   </section>
 
-  <!-- Contact / Newsletter -->
-  <footer id="contact" class="footer">
+  <footer class="footer">
     <div class="container footer-grid">
       <div>
         <h3 class="brand">LEATHERED</h3>
-        <p class="footer-desc">Small-batch luxury leather goods. Handcrafted with pride.</p>
+        <p class="footer-desc">Small-batch luxury leather wallets & keychains. Handcrafted with pride.</p>
       </div>
       <div>
         <h4>Join the Private List</h4>
@@ -137,21 +154,9 @@
         <p id="newsletter-msg" class="newsletter-msg"></p>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 Leathered. All rights reserved.</p>
-    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 Leathered. All rights reserved.</p></div>
   </footer>
 
-  <!-- Quick View Modal -->
-  <div id="product-modal" class="modal hidden">
-    <div class="modal-backdrop" id="close-modal-backdrop"></div>
-    <div class="modal-box">
-      <button class="close-btn" id="close-modal-btn">&times;</button>
-      <div class="modal-content" id="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- Slide-out Cart Drawer -->
   <aside id="cart-drawer" class="cart-drawer hidden">
     <div class="cart-overlay" id="close-cart-overlay"></div>
     <div class="cart-panel">
@@ -161,43 +166,14 @@
       </div>
       <div id="cart-items" class="cart-items"></div>
       <div class="cart-footer">
-        <div class="cart-total-row">
-          <span>Subtotal</span>
-          <strong id="cart-subtotal">PKR 0</strong>
-        </div>
+        <div class="cart-total-row"><span>Subtotal</span><strong id="cart-subtotal">PKR 0</strong></div>
         <p class="shipping-note">Free shipping on orders over PKR 10,000</p>
-        <button id="checkout-btn" class="btn btn-primary full-width">Proceed to Checkout</button>
+        <a href="checkout.html" class="btn btn-primary full-width">Proceed to Checkout</a>
       </div>
     </div>
   </aside>
 
-  <!-- Checkout Modal -->
-  <div id="checkout-modal" class="modal hidden">
-    <div class="modal-backdrop" id="close-checkout-backdrop"></div>
-    <div class="modal-box checkout-box">
-      <button class="close-btn" id="close-checkout-btn">&times;</button>
-      <div id="checkout-form-wrap">
-        <h3>Complete Your Order</h3>
-        <p class="checkout-sub">Pay via Cash on Delivery or Bank Transfer.</p>
-        <form id="checkout-form" class="checkout-form">
-          <input type="text" id="cust-name" placeholder="Full Name" required />
-          <input type="tel" id="cust-phone" placeholder="Phone (e.g. 0300-1234567)" required />
-          <input type="text" id="cust-address" placeholder="Street Address" required />
-          <input type="text" id="cust-city" placeholder="City (e.g. Abbottabad, Lahore)" required />
-          <select id="cust-payment">
-            <option value="Cash on Delivery">Cash on Delivery</option>
-            <option value="Bank Transfer">Bank Transfer</option>
-          </select>
-          <p id="checkout-error" class="error-text"></p>
-          <button type="submit" class="btn btn-primary full-width">Place Order</button>
-        </form>
-      </div>
-      <div id="order-success" class="hidden"></div>
-    </div>
-  </div>
-
   <div id="toast" class="toast hidden">Added to bag</div>
-
   <script src="app.js"></script>
 </body>
 </html>
