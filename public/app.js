@@ -204,7 +204,6 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
       return;
     }
 
-    // Send the full order details to your email via Web3Forms
     if (WEB3FORMS_KEY && WEB3FORMS_KEY !== "PASTE_YOUR_ACCESS_KEY_HERE") {
       const itemsSummary = items
         .map((i) => `${i.name} x${i.qty} (${formatPKR(i.price * i.qty)})`)
@@ -251,10 +250,27 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
   }
 });
 
-document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+document.getElementById("newsletter-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  document.getElementById("newsletter-msg").textContent = "Welcome to the Leathered private list.";
-  document.getElementById("newsletter-email").value = "";
+  const emailInput = document.getElementById("newsletter-email");
+  const msgEl = document.getElementById("newsletter-msg");
+  const subscriberEmail = emailInput.value.trim();
+
+  if (WEB3FORMS_KEY && WEB3FORMS_KEY !== "PASTE_YOUR_ACCESS_KEY_HERE") {
+    await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "New Leathered Private List Subscriber",
+        from_name: "Leathered Store",
+        Subscriber_Email: subscriberEmail
+      })
+    });
+  }
+
+  msgEl.textContent = "Welcome to the Leathered private list.";
+  emailInput.value = "";
 });
 
 loadProducts();
