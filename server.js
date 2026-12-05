@@ -17,11 +17,11 @@ const mimeTypes = {
 };
 
 const server = http.createServer((req, res) => {
-  if (req.url === "/api/products" && req.method === "GET") {
+  if (req.url.startsWith("/api/products") && req.method === "GET") {
     return productsHandler(req, res);
   }
 
-  if (req.url === "/api/orders" && req.method === "POST") {
+  if (req.url.startsWith("/api/orders") && req.method === "POST") {
     let body = "";
     req.on("data", (chunk) => (body += chunk));
     req.on("end", () => {
