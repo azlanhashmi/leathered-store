@@ -1,3 +1,5 @@
+const WEB3FORMS_KEY = "7e74d282-7d55-406a-b584-8de6fae6e7e7";
+
 let allProducts = [];
 let cart = [];
 
@@ -180,27 +182,50 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
   const errorEl = document.getElementById("checkout-error");
   errorEl.textContent = "";
 
-  const payload = {
-    customer: {
-      name: document.getElementById("cust-name").value.trim(),
-      phone: document.getElementById("cust-phone").value.trim(),
-      address: document.getElementById("cust-address").value.trim(),
-      city: document.getElementById("cust-city").value.trim(),
-      paymentMethod: document.getElementById("cust-payment").value
-    },
-    items: cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty }))
+  const customer = {
+    name: document.getElementById("cust-name").value.trim(),
+    phone: document.getElementById("cust-phone").value.trim(),
+    address: document.getElementById("cust-address").value.trim(),
+    city: document.getElementById("cust-city").value.trim(),
+    paymentMethod: document.getElementById("cust-payment").value
   };
+
+  const items = cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty }));
 
   try {
     const res = await fetch("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ customer, items })
     });
     const data = await res.json();
     if (!res.ok) {
       errorEl.textContent = data.error || "Order failed.";
       return;
+    }
+
+    // Send the full order details to your email via Web3Forms
+    if (WEB3FORMS_KEY && WEB3FORMS_KEY !== "PASTE_YOUR_ACCESS_KEY_HERE") {
+      const itemsSummary = items
+        .map((i) => `${i.name} x${i.qty} (${formatPKR(i.price * i.qty)})`)
+        .join("\n");
+
+      await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New Leathered Order: ${data.orderId}`,
+          from_name: "Leathered Store",
+          Order_ID: data.orderId,
+          Customer_Name: customer.name,
+          Phone: customer.phone,
+          Address: `${customer.address}, ${customer.city}`,
+          Payment_Method: data.paymentMethod,
+          Items: itemsSummary,
+          Total: formatPKR(data.total)
+        })
+      });
     }
 
     cart = [];
