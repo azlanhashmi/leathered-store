@@ -25,7 +25,7 @@ const products = [
     slots: "6 Card Slots, Hidden Receipt Pocket",
     dimensions: "11.5 × 9.2 cm",
     description: "Cut from thick saddle-grade hides and hand-burnished along every edge for a glassy finish.",
-    image: "https://charlieinternationalexports.com/p/mw14-1.webp",
+    image: "https://cdn.shopify.com/s/files/1/0079/3247/7507/files/Classic-Bifold-2_0-Wallet-Saddle-Tan-with-Cream-Thread_b1de90fd.jpg?v=1770747973",
     badge: "Handcrafted"
   },
   {
